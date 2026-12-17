@@ -1,17 +1,19 @@
+"""Emit the cold brew concentrate formula as a single short recipe."""
+
 import os
 from pathlib import Path
 
-RECIPE = (
-    "100g coarse coffee (sea-salt grind) + 800g cold water (1:8) in jar; "
-    "stir, lid, fridge 16h. Filter twice, chill. Dilute 1:2 with "
-    "water/milk. Secret: never squeeze the grounds."
+FORMULA = (
+    "80g coffee, coarse like raw sugar, + 640g filtered water; stir, "
+    "steep 12h at room temp, paper-strain. Dilute 1:2 over ice. "
+    "Secret: a pinch of salt pre-strain erases bitterness."
 )
 
 
-def main():
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(RECIPE, encoding="utf-8")
+def main() -> None:
+    target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    (target_dir / "entry.txt").write_text(FORMULA, encoding="utf-8")
 
 
 if __name__ == "__main__":
